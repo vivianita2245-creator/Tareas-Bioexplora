@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Expedición biogeográfica · BIOEXPLORA</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--selva:#145A42;--esm:#20A879;--turq:#24B8B0;--oro:#F4C542;--coral:#FF795E;--azul:#173B59;--bg:#F7F5E9;--card:#fff;--txt:#173B59;--ink:#173B59;--mut:#4d6577;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e2230;--card:#F7F5E9;--txt:#F7F5E9;--ink:#0e2230;--mut:#b9cad4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e2230;--card:#F7F5E9;--txt:#F7F5E9;--ink:#0e2230;--mut:#b9cad4;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg) radial-gradient(#0000001a 1.2px,transparent 1.3px) 0 0/14px 14px;color:var(--txt);font:400 16px/1.55 Nunito,sans-serif}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--selva);color:#F7F5E9;display:flex;gap:12px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+.top b{font:800 18px Poppins;margin-right:auto}.top b span{color:var(--turq)}
+.sc{background:var(--oro);color:#1b1b1b;border:3px solid #1b1b1b;border-radius:14px;padding:4px 14px;font:800 16px Poppins}
+main{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+.pan{background:var(--card);color:#173B59;border:4px solid #173B59;border-radius:10px;box-shadow:8px 8px 0 #173B59;padding:16px;margin:26px 0;position:relative}
+.rib{position:absolute;top:-16px;left:14px;background:var(--coral);color:#1b1b1b;border:3px solid #173B59;font:800 14px Poppins;padding:2px 14px;transform:rotate(-2deg)}
+.say{display:flex;gap:12px;align-items:flex-start;margin:6px 0 12px}
+.av{flex:none;width:54px;height:54px;border-radius:50%;background:var(--turq);border:3px solid #173B59;display:grid;place-items:center;font-size:28px}
+.bub{background:#fff7d6;border:3px solid #173B59;border-radius:16px;padding:8px 14px;position:relative;color:#173B59}
+.bub:before{content:"";position:absolute;left:-12px;top:16px;border:8px solid transparent;border-right:12px solid #173B59}
+h1,h2{font-family:Poppins,sans-serif;font-weight:800;margin:0 0 6px;line-height:1.15}
+h1{font-size:clamp(26px,6vw,42px)}
+.tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;min-height:56px;padding:8px;border:3px dashed #173B59;border-radius:12px;background:#20A87922}
+.cd{background:#fff;color:#173B59;border:3px solid #173B59;border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px;cursor:grab;box-shadow:3px 3px 0 #173B59;max-width:300px;transition:transform .15s;user-select:none;touch-action:manipulation}
+.cd:hover{transform:translateY(-3px) rotate(-1deg)}.cd.sel{background:var(--oro);transform:scale(1.04)}
+.cd.ok{cursor:default;background:#c9f2df;box-shadow:none}
+.zs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.zn{border:3px solid #173B59;border-radius:12px;min-height:96px;padding:8px;background:#fff;color:#173B59}
+.zn h3{margin:0 0 6px;font:800 14px Poppins}.zn.over{background:#fff7d6}.zn.bad{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.msg{min-height:26px;font-weight:700;margin-top:6px}
+.map{perspective:900px;margin:10px 0}
+.map .in{transform:rotateX(14deg);transition:transform .2s;transform-style:preserve-3d;border:4px solid #173B59;border-radius:14px;overflow:hidden;box-shadow:0 18px 0 -6px #0f2a3f,10px 10px 0 #173B59}
+.map svg{display:block;width:100%;height:auto;background:linear-gradient(#bfeaf2,#8fd3e6)}
+.reg{fill:#7ccf9a;stroke:#173B59;stroke-width:3;cursor:pointer;transition:fill .2s}
+.reg:hover,.reg.over{fill:#F4C542}.reg.ok{fill:#20A879}
+.rl{font:800 13px Poppins,sans-serif;fill:#173B59;pointer-events:none;text-anchor:middle}
+.rc{font:700 10px Nunito,sans-serif;fill:#fff;pointer-events:none;text-anchor:middle}
+.opts{display:grid;gap:8px;margin:8px 0}
+.opts button,.btn{font:700 15px Nunito;min-height:48px;text-align:left;border:3px solid #173B59;border-radius:12px;background:#fff;color:#173B59;padding:6px 14px;cursor:pointer;box-shadow:3px 3px 0 #173B59}
+.opts button.ok{background:#c9f2df}.opts button.no{background:#ffd3c9}
+.btn{background:var(--esm);color:#fff;font:800 15px Poppins;text-align:center}.btn.g{background:var(--oro);color:#1b1b1b}
+.btn:focus-visible,.opts button:focus-visible,.cd:focus-visible{outline:4px solid var(--coral);outline-offset:2px}
+#game{display:none}input#nm{font:700 17px Nunito;min-height:48px;width:100%;max-width:420px;border:3px solid #173B59;border-radius:12px;padding:6px 12px;background:#fff;color:#173B59;margin:8px 0}
+.final{text-align:center}.big{font:800 64px Poppins;color:var(--esm)}
+.note{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><b>BIO<span>EXPLORA</span></b><span>Expedición biogeográfica</span><span class="sc" id="sc">0 / 100</span></div>
+<main>
+<h1>Mapa interactivo de exploración biogeográfica</h1>
+<div class="say"><div class="av">🧭</div><div class="bub"><b>Dra. Gaia:</b> ¡Bienvenido, explorador! Completa el mapa en tres viñetas: relaciona las <b>ramas de la biogeografía</b> con su objeto de estudio, ubica las <b>características</b> de cada región y resuelve casos que exigen pensar. Arrastra las tarjetas, o tócalas y luego toca el destino.</div></div>
+
+<section class="pan" id="reg"><span class="rib">REGISTRO</span><h2>¿Quién explora hoy?</h2>
+<label for="nm"><b>Nombre y apellido del estudiante</b></label><br><input id="nm" type="text" maxlength="80" autocomplete="name" placeholder="Ej.: María Pérez"><br>
+<button class="btn" id="go">COMENZAR LA EXPEDICIÓN</button><div class="msg" id="mn"></div><p class="note">Tu nombre aparecerá en el PDF con tu resultado.</p></section>
+<div id="game"><section class="pan"><span class="rib">VIÑETA 1 · 25 puntos</span>
+<h2>¿Qué estudia cada rama?</h2>
+<div class="say"><div class="av">🧭</div><div class="bub">Cada rama mira la distribución de la vida desde un ángulo distinto. Coloca cada objeto de estudio bajo su rama.</div></div>
+<div class="tray" id="t1"></div><div class="zs" id="z1"></div><div class="msg" id="m1"></div></section>
+
+<section class="pan"><span class="rib">VIÑETA 2 · 30 puntos</span>
+<h2>El mapa de las regiones</h2>
+<div class="say"><div class="av">🧭</div><div class="bub">Cada región biogeográfica tiene su propia historia. Arrastra cada característica a la región que le corresponde. Esquema ilustrativo, no a escala.</div></div>
+<div class="tray" id="t2"></div>
+<div class="map"><div class="in" id="m3d"><svg viewBox="0 0 700 340" id="svg" role="img" aria-label="Mapa esquemático de seis regiones biogeográficas">
+<g id="regs"></g></svg></div></div><div class="msg" id="m2"></div></section>
+
+<section class="pan"><span class="rib">VIÑETA 3 · 45 puntos</span>
+<h2>Casos para pensar</h2>
+<div class="say"><div class="av">🧭</div><div class="bub">Aquí no basta con memorizar: elige la rama que explica el caso y la mejor justificación.</div></div>
+<div id="cases"></div></section>
+
+<section class="pan final" id="fin" style="display:none"><span class="rib">FINAL</span>
+<h2>Resultado de la expedición</h2><div class="big" id="big"></div><p id="lvl" style="font-weight:700"></p><p id="det"></p><p id="fb"></p>
+<button class="btn" id="pdf">GUARDAR MI RESULTADO EN PDF</button> <button class="btn g" id="cpy">COPIAR MI RESULTADO</button> <button class="btn" onclick="location.reload()">REINTENTAR</button><p class="note" id="cpm"></p></section></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+let score=0,sel=null;const tries={};
+const pts=(k,full)=>{const t=tries[k]||0;return t==0?full:Math.floor(full*.4)};
+const sub={v1:0,v2:0,v3:0};
+function setScore(d,k){score+=d;sub[k]+=d;$('#sc').textContent=score+' / 100';setTimeout(chk,0)}
+// ---- Viñeta 1
+const RAMAS=[["his","Biogeografía histórica"],["eco","Biogeografía ecológica"],["zoo","Zoogeografía"],["fito","Fitogeografía"],["ins","Biogeografía insular"]];
+const OBJ=[["his","Cómo la evolución y los cambios geológicos explican dónde viven hoy los grupos de seres vivos"],["eco","Cómo el clima, la altitud y el suelo actuales permiten o limitan la vida en un lugar"],["zoo","Dónde viven los animales y por qué"],["fito","Dónde crecen las plantas y cómo se agrupan los bosques"],["ins","Especies de islas y archipiélagos, aisladas por el mar"]];
+// ---- Viñeta 2
+const REG=[["nea","Neártica","M60,40 L210,40 L240,120 L170,170 L80,140Z",[135,100],"Norteamérica: praderas, bosques templados y tundra ártica"],
+["neo","Neotropical","M130,185 L215,175 L255,250 L215,320 L165,320 L135,250Z",[190,255],"Sudamérica y Centroamérica: selvas tropicales como la Amazonía y los Andes"],
+["pal","Paleártica","M290,40 L520,35 L540,110 L420,130 L330,140 L300,100Z",[415,85],"Europa, norte de Asia y norte de África"],
+["afr","Afrotropical","M310,160 L400,150 L430,230 L380,305 L330,290 L305,220Z",[365,230],"África al sur del Sahara: sabanas con grandes herbívoros y selvas ecuatoriales"],
+["ind","Indomalaya","M450,150 L560,145 L590,200 L520,235 L460,210Z",[525,190],"Sur y sudeste de Asia: clima tropical con monzones y selvas húmedas"],
+["aus","Australasia","M540,255 L650,250 L670,305 L580,325 L535,295Z",[600,290],"Australia, Nueva Guinea y vecinas: largo aislamiento y fauna de marsupiales"]];
+// ---- Viñeta 3
+const CASOS=[
+{q:"Una selva tropical de Sudamérica y otra de África tienen clima parecido, pero su fauna es muy distinta. ¿Qué rama explica mejor la diferencia?",o:["Biogeografía histórica","Biogeografía ecológica","Biogeografía insular"],a:0,
+r:["Evolucionaron separadas durante millones de años por océanos y cambios geológicos","El clima actual es completamente distinto","En las selvas no hay animales"],ra:0},
+{q:"El Chimborazo está sobre la línea ecuatorial y aun así su cima tiene nieve. ¿Qué rama explica este patrón?",o:["Biogeografía histórica","Biogeografía ecológica","Zoogeografía"],a:1,
+r:["La altitud cambia el clima y, con él, la vegetación y la fauna","La línea ecuatorial siempre es fría","La nieve llegó con las especies migratorias"],ra:0},
+{q:"Un ave vive solo en un archipiélago y en ningún otro lugar del mundo. ¿Qué rama la estudia y qué concepto aplica?",o:["Fitogeografía","Biogeografía insular","Biogeografía ecológica"],a:1,
+r:["Es endémica: el aislamiento permitió que evolucionara allí","Es una especie invasora recién llegada","Todas las aves viven en todas las islas"],ra:0}];
+function build(){
+ $('#z1').innerHTML=RAMAS.map(r=>`<div class="zn" data-z="${r[0]}" data-k="v1"><h3>${r[1]}</h3></div>`).join('');
+ $('#t1').innerHTML=shuf(OBJ).map((o,i)=>card(o,'v1')).join('');
+ $('#regs').innerHTML=REG.map(r=>`<g><path class="reg" data-z="${r[0]}" data-k="v2" d="${r[2]}"/><text class="rl" x="${r[3][0]}" y="${r[3][1]}">${r[1]}</text></g>`).join('');
+ $('#t2').innerHTML=shuf(REG).map(r=>card([r[0],r[4]],'v2')).join('');
+ $('#cases').innerHTML=CASOS.map((c,i)=>`<div style="margin:14px 0"><b>Caso ${i+1}.</b> ${c.q}<div class="opts" data-c="${i}" data-p="a">${c.o.map((x,j)=>`<button data-j="${j}">${x}</button>`).join('')}</div><div class="opts" data-c="${i}" data-p="r" style="display:none"><b>¿Cuál es la mejor justificación?</b>${c.r.map((x,j)=>`<button data-j="${j}">${x}</button>`).join('')}</div><div class="msg" id="cm${i}"></div></div>`).join('');
+ bind()}
+function shuf(a){return [...a].sort(()=>Math.random()-.5)}
+function card(o,k){return `<div class="cd" draggable="true" tabindex="0" data-id="${o[0]}" data-k="${k}">${o[1]}</div>`}
+function place(el,z){const k=z.dataset.k,id=el.dataset.id,key=k+id;
+ if(el.dataset.k!=k||z.dataset.done)return;
+ if(z.dataset.z==id){const p=pts(key,5);setScore(p,k);el.classList.add('ok');el.draggable=false;el.classList.remove('sel');
+  if(k=='v1'){z.appendChild(el)}else{z.classList.add('ok');el.remove();z.dataset.done=1;
+   const tx=REG.find(r=>r[0]==id);$('#m2').textContent=`¡Correcto! ${tx[1]}: ${tx[4]}. (+${p})`;sel=null;return}
+  z.dataset.done=1;$('#m1').textContent=`¡Excelente trabajo, explorador! (+${p})`;sel=null}
+ else{tries[key]=(tries[key]||0)+1;z.classList.add('bad');setTimeout(()=>z.classList.remove('bad'),400);
+  (k=='v1'?$('#m1'):$('#m2')).textContent='¡No te rindas! Cada error es una oportunidad para aprender. Revisa las pistas e inténtalo nuevamente.';el.classList.remove('sel');sel=null}}
+function bind(){
+ document.querySelectorAll('.cd').forEach(c=>{c.ondragstart=e=>{e.dataTransfer.setData('t',c.dataset.id+'|'+c.dataset.k);sel=c};
+  c.onclick=()=>{document.querySelectorAll('.cd.sel').forEach(x=>x.classList.remove('sel'));if(!c.classList.contains('ok')){sel=c;c.classList.add('sel')}};
+  c.onkeydown=e=>{if(e.key=='Enter')c.click()}});
+ document.querySelectorAll('[data-z]').forEach(z=>{z.ondragover=e=>{e.preventDefault();z.classList.add('over')};z.ondragleave=()=>z.classList.remove('over');
+  z.ondrop=e=>{e.preventDefault();z.classList.remove('over');if(sel)place(sel,z.closest('.zn')||z)};
+  z.onclick=()=>{if(sel)place(sel,z.closest('.zn')||z)}});
+ document.querySelectorAll('.opts').forEach(d=>d.onclick=e=>{const b=e.target.closest('button');if(!b||d.dataset.lock)return;const i=+d.dataset.c,c=CASOS[i],j=+b.dataset.j,p=d.dataset.p,key='c'+i+p;
+  const ok=j==(p=='a'?c.a:c.ra);
+  if(ok){const v=pts(key,p=='a'?8:7);setScore(v,'v3');b.classList.add('ok');d.dataset.lock=1;$('#cm'+i).textContent=`¡Excelente trabajo, explorador! (+${v})`;
+   if(p=='a'){d.nextElementSibling.style.display='grid'}}
+  else{tries[key]=(tries[key]||0)+1;b.classList.add('no');b.disabled=true;$('#cm'+i).textContent='¡No te rindas! Piensa en qué factor domina en este caso: historia evolutiva, ambiente actual o aislamiento.'}});
+}
+function chk(){const done=document.querySelectorAll('[data-lock]').length==6&&document.querySelectorAll('.zn[data-done]').length==5&&document.querySelectorAll('path[data-done]').length==6;
+ if(done){$('#fin').style.display='block';$('#big').textContent=score+' / 100';$('#det').textContent=`Viñeta 1: ${sub.v1}/25 · Viñeta 2: ${sub.v2}/30 · Viñeta 3: ${sub.v3}/45`;
+  $('#lvl').textContent=score>=85?'Nivel: Cartógrafo experto':score>=60?'Nivel: Explorador de campo':'Nivel: Aprendiz. Repite la expedición para mejorar.';
+  $('#fb').textContent='¡Misión cumplida! Has avanzado un paso más en tu camino para convertirte en guardián de la biodiversidad.';
+  try{localStorage.setItem('mapaBest',Math.max(+localStorage.getItem('mapaBest')||0,score))}catch(e){}
+  $('#fin').scrollIntoView({behavior:'smooth'})}}
+$('#cpy').onclick=()=>{const t=`Expedición biogeográfica · BIOEXPLORA\nEstudiante: ${student}\nPuntaje: ${score} / 100\n${$('#det').textContent}\n${$('#lvl').textContent}`;const ok=()=>$('#cpm').textContent='Copiado.';
+ try{navigator.clipboard.writeText(t).then(ok,()=>$('#cpm').textContent='Copia el resultado manualmente: '+t)}catch(e){$('#cpm').textContent=t}};
+
+let student='';
+$('#go').onclick=()=>{const v=$('#nm').value.trim().replace(/\s+/g,' ');if(v.length<3||!v.includes(' ')){$('#mn').textContent='Escribe tu nombre y apellido para continuar.';return}
+ student=v;$('#reg').style.display='none';$('#game').style.display='block';const b=document.createElement('span');b.textContent='Explorador/a: '+student;b.style.fontWeight='700';$('.top').insertBefore(b,$('#sc'));window.scrollTo({top:0})};
+$('#nm').onkeydown=e=>{if(e.key=='Enter')$('#go').click()};
+$('#pdf').onclick=async()=>{const msg=$('#cpm');
+ try{const {jsPDF}=window.jspdf;const doc=new jsPDF();const fails=Object.values(tries).reduce((a,b)=>a+b,0);
+  doc.setFillColor(20,90,66);doc.rect(0,0,210,34,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text('BIOEXPLORA',14,16);doc.setFontSize(12);doc.setFont('helvetica','normal');doc.text('Expedición biogeográfica · Resultado del estudiante',14,26);
+  doc.setTextColor(23,59,89);doc.setFontSize(13);let y=52;
+  const row=(a,b)=>{doc.setFont('helvetica','bold');doc.text(a,14,y);doc.setFont('helvetica','normal');doc.text(String(b),62,y);y+=11};
+  row('Estudiante:',student);row('Fecha:',new Date().toLocaleDateString('es-EC'));
+  doc.setFont('helvetica','bold');doc.setFontSize(34);doc.setTextColor(32,168,121);doc.text(score+' / 100',14,y+8);y+=22;doc.setFontSize(13);doc.setTextColor(23,59,89);
+  row('Viñeta 1 (ramas):',sub.v1+' / 25');row('Viñeta 2 (mapa):',sub.v2+' / 30');row('Viñeta 3 (casos):',sub.v3+' / 45');row('Intentos fallidos:',fails);row('Nivel:',$('#lvl').textContent.replace('Nivel: ','').split('.')[0]);
+  y+=6;doc.setFont('helvetica','italic');doc.text('¡Misión cumplida! Has avanzado un paso más en tu camino para convertirte en guardián de la biodiversidad.',14,y,{maxWidth:182});
+  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text('Biodiversidad del Ecuador: Flora, Fauna y Especies en Peligro de Extinción · Pedagogía de las Ciencias Experimentales: Química y Biología',14,280,{maxWidth:182});
+  const buf=doc.output('arraybuffer');const d=window.claude?await claude.use('downloads'):null;
+  if(!d){msg.textContent='Este navegador no permite descargar aquí. Usa "Copiar mi resultado".';return}
+  await d.save({filename:'Resultado_'+student.replace(/[^A-Za-z0-9]+/g,'_')+'.pdf',data:buf});msg.textContent='PDF listo.'}
+ catch(e){msg.textContent=e&&e.code=='declined'?'Descarga cancelada.':'No se pudo generar el PDF. Usa "Copiar mi resultado".'}};
+const m=$('#m3d'),box=m.parentElement;
+box.onmousemove=e=>{const r=box.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;m.style.transform=`rotateX(${14-y*12}deg) rotateY(${x*12}deg)`};
+box.onmouseleave=()=>m.style.transform='rotateX(14deg)';
+build();
+</script>
+</body>
+</html>
